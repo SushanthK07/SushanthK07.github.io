@@ -27,9 +27,9 @@ Keep the colophon's route table in step with this table.
 
 ## Rules
 
-- The site shows who Sushanth is in general (Full Stack Engineer, AI Products), never tailored to one job. Role-specific framing belongs in tailored resumes.
+- The site presents Sushanth as he is in general: Full Stack Engineer, AI Products.
 - The site is public: only facts Sushanth has approved. No phone number, no customer or colleague names, no internal details.
-- Never mention job searching or being open to roles: colleagues can see the site.
+- Keep the copy about the work itself; no availability or "open to" messaging.
 - Keep personal side projects off the site unless he asks.
 - Server components by default; add `"use client"` only for real interactivity.
 - Every animation respects `prefers-reduced-motion` and causes no layout shift.
