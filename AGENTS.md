@@ -1,27 +1,41 @@
 # Personal site
 
-Sushanth Kummitha's public portfolio. Next.js 16 App Router, React 19, TypeScript strict, Tailwind CSS v4, Bun. Static export (`output: "export"`) to GitHub Pages, so no request-time SSR, ISR or API routes.
+Sushanth Kummitha's public portfolio: https://sushanthk07.netlify.app
+
+Next.js 16 App Router, React 19, TypeScript strict, Tailwind CSS v4, Bun. Netlify runs the Next.js server and deploys every push to `main`. GitHub Pages only serves `github-pages/`, a redirect to Netlify.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `content/` | All copy and data: `profile.ts`, `work.ts` (case studies), `experience.ts` (roles, education, writing). Edit content here, not in components |
-| `app/` | Routes: `/`, `/work/[slug]` (SSG via `generateStaticParams`), `/colophon`, sitemap, robots, OG image |
-| `components/` | Server components by default. Client islands only where needed: terminal, count-up, command palette, spotlight tracker |
+| `content/` | All copy and data. Edit content here, not in components: `profile.ts`, `work.ts` (case studies, display order), `experience.ts` (roles, education, fallback writing), `medium.ts` (Medium RSS fetch) |
+| `app/` | Routes, layout, sitemap, robots, OG image, icon |
+| `components/` | Server components by default. Client islands only: terminal, count-up, command palette, spotlight tracker |
 | `public/sushanth.jpg` | Profile photo |
+| `github-pages/` | Redirect pages for sushanthk07.github.io, deployed by `.github/workflows/nextjs.yml` |
+| `netlify.toml` | Netlify build (runs `bun run check` then `bun run build`) |
+
+## Rendering
+
+| Route | Mode | How |
+|---|---|---|
+| `/` | ISR | `export const revalidate = 3600`; the Writing list comes from the Medium RSS feed, with a static fallback |
+| `/work/[slug]` | SSG | `generateStaticParams`, `dynamicParams = false` |
+| `/colophon` | SSR | `RequestInfo` reads `headers()`, which renders the route on every request |
+
+Keep the colophon's route table in step with this table.
 
 ## Rules
 
-- The site shows who the candidate is in general (Full Stack Engineer, AI Products), never tailored to one job or role. Role-specific framing belongs in tailored resumes, not here.
-- This site is public. Only publish facts the candidate has approved; no phone number, no customer or colleague names, no internal details.
+- The site shows who Sushanth is in general (Full Stack Engineer, AI Products), never tailored to one job. Role-specific framing belongs in tailored resumes.
+- The site is public: only facts Sushanth has approved. No phone number, no customer or colleague names, no internal details.
 - Never mention job searching or being open to roles: colleagues can see the site.
-- Keep personal side projects off the site unless the candidate asks.
+- Keep personal side projects off the site unless he asks.
 - Server components by default; add `"use client"` only for real interactivity.
-- Every animation must respect `prefers-reduced-motion` and cause no layout shift.
-- Use Bun for everything (`bun install`, `bun run`, `bunx`), never npm or yarn.
+- Every animation respects `prefers-reduced-motion` and causes no layout shift.
+- Bun for everything (`bun install`, `bun run`, `bunx`), never npm or yarn.
 - Run `bun run check` and `bun run build` before handing off.
-- Commit only after the candidate approves.
+- Commit only after Sushanth approves.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

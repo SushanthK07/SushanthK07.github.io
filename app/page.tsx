@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile, headlineMetrics, skills } from "@/content/profile";
 import { work } from "@/content/work";
-import { education, writing } from "@/content/experience";
+import { education } from "@/content/experience";
+import { getPosts } from "@/content/medium";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { Terminal } from "@/components/terminal";
 import { CountUp } from "@/components/count-up";
@@ -10,7 +11,10 @@ import { Section } from "@/components/section";
 
 const allSkills = skills.flatMap((group) => group.items);
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  const { posts, live } = await getPosts();
   return (
     <>
       <section className="grid items-center gap-12 pt-16 sm:pt-24 lg:grid-cols-[1.15fr_1fr]">
@@ -168,8 +172,11 @@ export default function Home() {
       </Section>
 
       <Section id="writing" index="05" title="writing">
+        <p className="reveal -mt-6 mb-6 font-mono text-xs text-muted">
+          {live ? "pulled from my Medium feed, refreshed hourly (ISR)" : "from my Medium profile"}
+        </p>
         <ul className="divide-y divide-line border-y border-line">
-          {writing.map((post) => (
+          {posts.map((post) => (
             <li key={post.href} className="reveal">
               <a
                 href={post.href}

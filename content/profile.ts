@@ -7,7 +7,7 @@ export const profile = {
     "Nearly 6 years at needl.ai shipping customer-facing AI products: React and Next.js frontends, enterprise APIs, a remote MCP server in Claude's connector directory, and reliable AI report generation. I lead a full stack team hands-on and push AI coding agents into how we build.",
   location: "India",
   email: "sushanthkummitha@gmail.com",
-  siteUrl: "https://sushanthk07.github.io",
+  siteUrl: "https://sushanthk07.netlify.app",
   links: {
     github: "https://github.com/SushanthK07",
     linkedin: "https://linkedin.com/in/sushanthk07",
