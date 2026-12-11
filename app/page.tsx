@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile, headlineMetrics, skills } from "@/content/profile";
 import { work } from "@/content/work";
-import { experience, education, writing } from "@/content/experience";
+import { education, writing } from "@/content/experience";
+import { ExperienceTimeline } from "@/components/experience-timeline";
 import { Terminal } from "@/components/terminal";
 import { CountUp } from "@/components/count-up";
 import { Section } from "@/components/section";
@@ -135,34 +136,7 @@ export default function Home() {
       </Section>
 
       <Section id="experience" index="03" title="experience">
-        <ol className="relative space-y-12 pl-8">
-          <span aria-hidden className="timeline-line absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-accent-2 to-accent-3" />
-          {experience.map((job) => (
-            <li key={job.company} className="reveal relative">
-              <span aria-hidden className="absolute -left-8 top-1.5 size-[15px] rounded-full border-2 border-accent bg-bg" />
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-xl font-semibold">{job.company}</h3>
-                <span className="font-mono text-xs text-muted">{job.period}</span>
-              </div>
-              <ul className="mt-3 space-y-1">
-                {job.roles.map((role) => (
-                  <li key={role.title} className="flex flex-wrap justify-between gap-2 text-sm">
-                    <span className="text-fg/90">{role.title}</span>
-                    {job.roles.length > 1 && <span className="font-mono text-xs text-muted">{role.period}</span>}
-                  </li>
-                ))}
-              </ul>
-              <ul className="mt-4 space-y-2 text-sm text-muted">
-                {job.highlights.map((highlight) => (
-                  <li key={highlight} className="flex gap-3">
-                    <span aria-hidden className="text-accent">▹</span>
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <ExperienceTimeline />
         <div className="reveal mt-14 grid gap-4 sm:grid-cols-2">
           {education.map((item) => (
             <div key={item.school} className="spotlight rounded-xl border border-line bg-surface/60 p-5">
