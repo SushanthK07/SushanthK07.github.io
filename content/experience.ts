@@ -36,7 +36,7 @@ export const experience: Job[] = [
           },
           {
             label: "AI Report Generation Product Hardening",
-            text: "Led product hardening for AI report generation after finding 1 in 8 customer reports failing (122 in 10 months, from 3-hour timeouts to finished reports lost at export). Designed it around the 3 Rs, Robustness, Resilience and Recoverability, on a Temporal-orchestrated flow with checkpointed steps, SLAs, auto-retry, an owner for every one of 24 failure types, live status for users and 15 QA failure drills. Coordinated 7 engineers across 5 teams to make phase one the first product's default flow in 7 weeks.",
+            text: "Led product hardening for AI report generation after finding 1 in 8 customer reports failing (122 in 10 months, from 3-hour timeouts to finished reports lost at export). Designed it around the 3 Rs, Robustness, Resilience and Recoverability, on a Temporal-orchestrated flow with checkpointed steps, SLAs, auto-retry, an owner for every one of 24 failure types, live status for users and 15 QA failure drills. Coordinated 7 engineers across 5 teams to make phase one the first product's default flow in 7 weeks, cutting report failures from 1 in 8 to 1 in 200.",
           },
           {
             label: "AI Engineering Enablement",

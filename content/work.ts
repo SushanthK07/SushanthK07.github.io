@@ -86,11 +86,11 @@ const caseStudies: CaseStudy[] = [
     title: "Product hardening for AI report generation",
     kicker: "Product hardening · Reliability · Architecture",
     summary:
-      "1 in 8 AI reports failed. I designed product hardening around three Rs, Robustness, Resilience and Recoverability, on a Temporal-orchestrated flow where every failure has an owner, a status and a way back.",
+      "1 in 8 AI reports failed. I designed product hardening around three Rs, Robustness, Resilience and Recoverability, on a Temporal-orchestrated flow where every failure has an owner, a status and a way back. Failures fell to 1 in 200.",
     year: "2026",
     stack: ["Temporal", "Node.js", "Python workers", "React"],
     metrics: [
-      { value: "1 in 8", label: "reports failing before" },
+      { value: "1 in 8 → 1 in 200", label: "reports failing, before and after" },
       { value: "3 Rs", label: "robustness, resilience, recoverability" },
       { value: "7 weeks", label: "plan to default flow" },
     ],
@@ -124,7 +124,7 @@ const caseStudies: CaseStudy[] = [
         points: [
           "Live status and plain-language failures instead of a spinner and a mystery.",
           "A clear owner for every failed run, so it reaches the right team immediately.",
-          "Designed resuming a failed run from the failed step instead of starting over, as the next phase.",
+          "Blips and pod restarts recover on their own: the orchestrator retries the step and the run carries on from its checkpoint.",
         ],
       },
     ],
@@ -134,7 +134,7 @@ const caseStudies: CaseStudy[] = [
       "Coordinated ML, platform, app, QA and DevOps on one plan, with the first product going first.",
     ],
     result:
-      "Coordinated 7 engineers across ML, platform, app, QA and DevOps. Phase one became the first product's default flow 7 weeks after the plan was announced.",
+      "Coordinated 7 engineers across ML, platform, app, QA and DevOps. Phase one became the first product's default flow 7 weeks after the plan was announced, and report failures fell from 1 in 8 to 1 in 200.",
   },
   {
     slug: "remote-mcp-server",
